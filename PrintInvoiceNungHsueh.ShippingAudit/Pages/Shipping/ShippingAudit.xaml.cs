@@ -28,6 +28,7 @@ namespace PrintInvoiceNungHsueh.ShippingAudit.Pages.Shipping
     /// </summary>
     public partial class ShippingAuditPage : Page
     {
+
         private OrderMService _orderMService;
         private PickingErrorReasonService _pickingErrorReasonService;
         private InvoiceRangeService _invoiceRangeService;
