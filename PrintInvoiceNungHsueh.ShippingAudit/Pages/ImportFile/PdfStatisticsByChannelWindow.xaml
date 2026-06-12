@@ -1,0 +1,397 @@
+﻿<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.ImportFile.PdfStatisticsByChannelWindow"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.ImportFile"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="託運單拆解統計 By 通路" 
+        Height="500" 
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <local:GreaterThanZeroConverter x:Key="GreaterThanZeroConverter"/>
+        <ControlTemplate x:Key="RoundedButtonTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="5">
+                <ContentPresenter HorizontalAlignment="Center" 
+                                  VerticalAlignment="Center"
+                                  Margin="{TemplateBinding Padding}"/>
+            </Border>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 第1行：標題 -->
+        <Label Grid.Row="0" 
+               Content="託運單拆解統計 By 通路"
+               HorizontalAlignment="Center"
+               FontSize="16"
+               FontWeight="Bold"
+               Margin="0,25,0,0"/>
+
+        <!-- 參數顯示區域 -->
+        <Grid Grid.Row="1" Margin="20,20,20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- 標題顯示：通路 / 拆解日期 -->
+            <TextBox x:Name="lblTitle"
+                     Grid.Column="0"
+                     FontSize="16"
+                     FontWeight="Bold"
+                     VerticalAlignment="Center"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     IsReadOnly="True"
+                     TextWrapping="NoWrap"
+                     HorizontalAlignment="Left"
+                     VerticalContentAlignment="Center"/>
+            
+            <!-- 返回按鈕 -->
+            <Button x:Name="btnBack" 
+                    Grid.Column="1"
+                    Content="返回" 
+                    Width="100" 
+                    Height="35"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    FontFamily="Noto Sans TC"
+                    Background="Gray"
+                     Foreground="White"
+                    Cursor="Hand"
+                    Click="btnBack_Click"
+                    Template="{StaticResource RoundedButtonTemplate}">
+            </Button>
+        </Grid>
+        
+        <!-- 分隔線 -->
+        <Rectangle Grid.Row="2" 
+                   Height="1" 
+                   Fill="LightGray" 
+                   Margin="20,0,20,20"/>
+        
+        <!-- 後續控制項區域 -->
+        <Grid Grid.Row="3" Margin="20,0,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 統計資訊顯示 -->
+            <StackPanel Grid.Row="0" 
+                        Orientation="Horizontal" 
+                        Margin="0,0,0,10">
+                <TextBlock x:Name="txtTotalCount" 
+                           Text="總筆數: 0"  
+                           FontSize="16"
+                           FontWeight="Bold"
+                           FontFamily="Noto Sans TC"
+                           Foreground="#2E7D32"
+                           VerticalAlignment="Center"
+                           Margin="0,0,20,0"/>
+                <TextBlock x:Name="txtSuccessCount" 
+                           Text="成功筆數: 0"  
+                           FontSize="16"
+                           FontWeight="Bold"
+                           FontFamily="Noto Sans TC"
+                           Foreground="#2E7D32"
+                           VerticalAlignment="Center"
+                           Margin="0,0,20,0"/>
+                <TextBlock x:Name="txtFailureCount" 
+                           Text="失敗筆數: 0"  
+                           FontSize="16"
+                           FontWeight="Bold"
+                           FontFamily="Noto Sans TC"
+                           Foreground="#D32F2F"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- DataGrid 顯示統計資料 -->
+            <DataGrid Grid.Row="1"
+                      x:Name="dgSplitPdfStatistics"
+                      AutoGenerateColumns="False" 
+                      IsReadOnly="True" 
+                      Margin="0,0,0,0"
+                      Background="White"
+                      BorderBrush="#E0E0E0"
+                      BorderThickness="1,1,1,1"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      CanUserResizeRows="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      SelectionUnit="Cell"
+                      AlternationCount="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      LoadingRow="DgSplitPdfStatistics_LoadingRow">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="MinHeight" Value="30"/>
+                        <Setter Property="Background" Value="White"/>
+                        <Style.Triggers>
+                            <Trigger Property="AlternationIndex" Value="1">
+                                <Setter Property="Background" Value="#E8E8E8"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#005A9E"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontFamily" Value="Noto Sans TC"/>
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridColumnHeader">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="5,5,0,0">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <!-- 讓所有儲存格都可以使用右鍵複製 -->
+                        <Setter Property="ContextMenu" Value="{StaticResource CellContextMenu}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Left" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style x:Key="CenterAlignedCell" TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <!-- 右鍵選單與可選取文字的 TextBox 樣式，參考 ShippingAuditQueryPage.xaml -->
+                    <ContextMenu x:Key="CellContextMenu">
+                        <MenuItem Header="複製" Click="CopyCellContent_Click"/>
+                    </ContextMenu>
+                    <Style x:Key="SelectableCellTextBox" TargetType="TextBox">
+                        <Setter Property="IsReadOnly" Value="True"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="5,4"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                <Setter Property="Background" Value="#D5EDFF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <!-- 序號欄：使用 TextBox 以便可以反白與複製 -->
+                    <DataGridTemplateColumn Header="序號" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=Header}"
+                                         Style="{StaticResource SelectableCellTextBox}"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.CellStyle>
+                    </DataGridTemplateColumn>
+                    <!-- 原始檔名欄 -->
+                    <DataGridTemplateColumn Header="原始檔名" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding OriginalFileName}"
+                                         Style="{StaticResource SelectableCellTextBox}"
+                                         HorizontalContentAlignment="Left"
+                                         VerticalContentAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <!-- 總筆數欄 -->
+                    <DataGridTemplateColumn Header="總筆數" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding TotalCount}"
+                                         Style="{StaticResource SelectableCellTextBox}"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.CellStyle>
+                    </DataGridTemplateColumn>
+                    <!-- 成功筆數欄 -->
+                    <DataGridTemplateColumn Header="成功筆數" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding SuccessCount}"
+                                         Style="{StaticResource SelectableCellTextBox}"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.CellStyle>
+                    </DataGridTemplateColumn>
+                    <!-- 失敗筆數欄 -->
+                    <DataGridTemplateColumn Header="失敗筆數" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding FailureCount}"
+                                         HorizontalContentAlignment="Center"
+                                         VerticalContentAlignment="Center">
+                                    <TextBox.Style>
+                                        <Style TargetType="TextBox" BasedOn="{StaticResource SelectableCellTextBox}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding FailureCount, Converter={StaticResource GreaterThanZeroConverter}}" Value="True">
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBox.Style>
+                                </TextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.CellStyle>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="動作" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Width="25" 
+                                        Height="25" 
+                                        Margin="2,0"
+                                        Background="#045EA1"
+                                        Foreground="White"
+                                        FontSize="10"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Click="ViewDetails_Click"
+                                        Tag="{Binding}"
+                                        ToolTip="檢視詳細">
+                                    <Button.Content>
+                                        <Image Source="/Utils/Images/viewer.png" 
+                                               Width="16" 
+                                               Height="16" 
+                                               Stretch="Uniform"/>
+                                    </Button.Content>
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="3"
+                                                    Padding="5,2">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.CellStyle>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>

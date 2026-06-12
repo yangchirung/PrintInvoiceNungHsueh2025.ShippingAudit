@@ -1,0 +1,111 @@
+<Window x:Class="PrintInvoice.WpfDownload.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="版本檢查"
+        Height="200"
+        Width="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 狀態/訊息 -->
+        <TextBlock x:Name="TxtMessage"
+                   Grid.Row="0"
+                   Margin="0,0,0,12"
+                   FontSize="14"
+                   TextWrapping="Wrap" />
+
+        <!-- 目前更新檔案名稱 -->
+        <TextBlock x:Name="TxtCurrentFile"
+                   Grid.Row="1"
+                   Margin="0,0,0,8"
+                   FontSize="12"
+                   Foreground="Gray"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed" />
+
+        <!-- 進度條 -->
+        <ProgressBar x:Name="ProgressBar"
+                     Grid.Row="2"
+                     Height="28"
+                     Margin="0,0,0,16"
+                     Minimum="0"
+                     Maximum="100"
+                     Value="0"
+                     Visibility="Collapsed" />
+
+        <!-- 水平排列的按鈕區域 -->
+        <StackPanel Grid.Row="3" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <!-- 開始更新按鈕 -->
+            <Button x:Name="BtnStartUpdate"
+                    Content="開始更新"
+                    Background="#2E7D32"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Cursor="Hand"
+                    FontFamily="Noto Sans TC"
+                    FontSize="16"
+                    Width="160"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="BtnStartUpdate_OnClick"
+                    Visibility="Collapsed">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <!-- 直接進入系統按鈕 -->
+            <Button x:Name="BtnSkipUpdate"
+                    Content="直接進入系統"
+                    Background="#1976D2"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Cursor="Hand"
+                    FontFamily="Noto Sans TC"
+                    FontSize="16"
+                    Width="160"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="BtnSkipUpdate_Click"
+                    Visibility="Collapsed">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </StackPanel>
+
+        <!-- 下方說明 (可選) -->
+        <TextBlock x:Name="TxtFooter"
+                   Grid.Row="4"
+                   Margin="0,12,0,0"
+                   FontSize="11"
+                   Foreground="Gray"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed" />
+    </Grid>
+</Window>

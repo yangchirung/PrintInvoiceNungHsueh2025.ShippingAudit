@@ -1,0 +1,539 @@
+﻿<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit"
+        mc:Ignorable="d"
+        Title="蝦皮出貨通" 
+        WindowStartupLocation="CenterScreen"
+        Height="450" Width="800"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        AllowDrop="True">
+    <Window.Resources>
+        <Style x:Key="NoHoverButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LeftMenuButtonStyle" TargetType="Button" BasedOn="{StaticResource NoHoverButtonStyle}">
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="Noto Sans TC"/>
+            <Setter Property="FontWeight" Value="Regular"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="20,5,0,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="0,0,0,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#FFF9AC"/>
+                    <Setter Property="FontSize" Value="16.5"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#FFF9AC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ToggleMenuButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="25"/>
+            <Setter Property="Height" Value="25"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Width" Value="27"/>
+                    <Setter Property="Height" Value="27"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ShippingAuditButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                To="1.05" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                To="1.05" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                                                To="0.8" Duration="0:0:0.1"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                To="1.0" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                To="1.0" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                                                To="1.0" Duration="0:0:0.1"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                To="0.95" Duration="0:0:0.05"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                To="0.95" Duration="0:0:0.05"/>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                                                To="0.9" Duration="0:0:0.05"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Width" Value="35"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4A6B5A"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#3A5A4A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Border BorderThickness="1" BorderBrush="#305545">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 自定義標題列 -->
+            <Border Background="#305545" Grid.Row="0" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Image Source="pack://application:,,,/Utils/Images/ud.jpg" 
+                           Stretch="Fill" 
+                           Width="150"
+                           Margin="0,0,0,0"/>
+                    <Button x:Name="ToggleMenuButton"
+                            Content="☰" 
+                            Cursor="Hand"
+                            Grid.Column="1"
+                            HorizontalAlignment="Left"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Margin="20,0,0,0"
+                            BorderThickness="1"
+                            BorderBrush="White"
+                            Foreground="White"
+                            Background="Transparent"
+                            Style="{StaticResource ToggleMenuButtonStyle}"
+                            Click="ToggleMenu_Click"/>
+                    <StackPanel Grid.Column="2" 
+                              Orientation="Horizontal" 
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center"
+                              Margin="20,0,0,0">
+                        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                 FontSize="18"
+                                 FontWeight="Bold"
+                                 Foreground="White"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" 
+                              Grid.Column="3"
+                              HorizontalAlignment="Right" 
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0">
+                        <Button x:Name="WindowButton" Click="Window_Click"
+                                    Width="110" Height="20"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    FontFamily="Noto Sans TC"
+                                    FontWeight="Regular"
+                                    FontSize="16"
+                                    Cursor="Hand"
+                                    VerticalContentAlignment="Center">
+                            <Button.Triggers>
+                                <EventTrigger RoutedEvent="MouseEnter">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="WindowText" 
+                                                                Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" 
+                                                                To="#FFF9AC" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetName="WindowText" 
+                                                                Storyboard.TargetProperty="FontSize" 
+                                                                To="17" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                                <EventTrigger RoutedEvent="MouseLeave">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="WindowText" 
+                                                                Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" 
+                                                                To="White" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetName="WindowText" 
+                                                                Storyboard.TargetProperty="FontSize" 
+                                                                To="16" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Button.Triggers>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="/Utils/Images/add_to_queue.jpg" Width="18" Height="18" Margin="0,0,2,0"/>
+                                <TextBlock x:Name="WindowText" Text="已開啟視窗" VerticalAlignment="Center"  FontWeight="Regular" FontFamily="inter" FontSize="16" Foreground="White"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Text="|"
+                                 Foreground="White"
+                                 FontSize="16"
+                                 VerticalAlignment="Center"
+                                 Margin="10,0,10,0"/>
+                        <Button x:Name="SystemManagementButton" Click="SystemManagement_Click"
+                                    Width="90" Height="20"
+                                    FontFamily="Noto Sans TC"
+                                    FontWeight="Regular"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    VerticalContentAlignment="Center">
+                            <Button.Triggers>
+                                <EventTrigger RoutedEvent="MouseEnter">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="SystemManagementText" 
+                                                                Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" 
+                                                                To="#FFF9AC" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetName="SystemManagementText" 
+                                                                Storyboard.TargetProperty="FontSize" 
+                                                                To="17" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                                <EventTrigger RoutedEvent="MouseLeave">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="SystemManagementText" 
+                                                                Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" 
+                                                                To="White" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetName="SystemManagementText" 
+                                                                Storyboard.TargetProperty="FontSize" 
+                                                                To="16" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Button.Triggers>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="/Utils/Images/Setting_line_light.jpg" Width="20" Height="20"  Margin="0,0,0,0"/>
+                                <TextBlock x:Name="SystemManagementText" Text="系統管理" VerticalAlignment="Center"  FontWeight="Regular" FontFamily="inter" FontSize="16" Foreground="White"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Text="|"
+                                 Foreground="White"
+                                 FontSize="16"
+                                 VerticalAlignment="Center"
+                                 Margin="10,0,10,0"/>
+                        <TextBlock x:Name="LoginAccountText"
+                                 Text=""
+                                 Foreground="White"
+                                 FontWeight="Regular" FontFamily="inter"
+                                 FontSize="16"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,10,0"/>
+                        <Button Content="登出" 
+                                Click="CloseButton_Click"
+                                Width="55" Height="30"
+                                BorderThickness="1"
+                                FontWeight="Bold" FontFamily="Noto Sans TC"
+                                VerticalContentAlignment="Center"
+                                Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="4">
+                                                    <ContentPresenter HorizontalAlignment="Center" 
+                                                                    VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderBrush" Value="White"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" Value="#FFF9AC"/>
+                                            <Setter Property="Foreground" Value="#FFF9AC"/>
+                                            <Setter Property="FontSize" Value="16"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="MinimizeButton"
+                                Content="─"
+                                Click="MinimizeButton_Click"
+                                Style="{StaticResource WindowControlButtonStyle}">
+                            <Button.ToolTip>
+                                <ToolTip Content="畫面最小化"/>
+                            </Button.ToolTip>
+                        </Button>
+                        <Button x:Name="MaximizeRestoreButton"
+                                Content="□"
+                                Click="MaximizeRestoreButton_Click"
+                                Style="{StaticResource WindowControlButtonStyle}">
+                            <Button.ToolTip>
+                                <ToolTip Content="畫面最大化"/>
+                            </Button.ToolTip>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 主要內容區域 -->
+            <Grid Grid.Row="1" Background="White">
+                <!-- 測試環境浮水印 -->
+                <TextBlock x:Name="TestEnvironmentWatermark"
+                           Text="測試環境"
+                           FontSize="120"
+                           FontWeight="Bold"
+                           Foreground="#FF0000"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           IsHitTestVisible="False"
+                           Opacity="0.5"
+                           Panel.ZIndex="1000"
+                           RenderTransformOrigin="0.5,0.5"
+                           Margin="0,0,80,250">
+                    <TextBlock.RenderTransform>
+                        <TransformGroup>
+                            <RotateTransform Angle="-45"/>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </TransformGroup>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <DockPanel>
+                    <Grid DockPanel.Dock="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="MenuColumn" Width="150"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Background="#305545">
+                            <Button Click="ShippingAudit_Click" Style="{StaticResource ShippingAuditButtonStyle}">
+                                <Image Source="/Utils/Images/Qc.png" Width="120" Height="60" Margin="0,0,0,0" Opacity="1">
+                                    <Image.RenderTransform>
+                                        <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                                    </Image.RenderTransform>
+                                    <Image.Triggers>
+                                        <EventTrigger RoutedEvent="MouseEnter">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                                    To="1.02" Duration="0:0:0.2"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                                    To="1.02" Duration="0:0:0.2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                        <EventTrigger RoutedEvent="MouseLeave">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                                    To="1.0" Duration="0:0:0.2"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                                    To="1.0" Duration="0:0:0.2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                            </Button>
+
+                            <StackPanel x:Name="panelDataImport"
+                                        Orientation="Horizontal"
+                                        Margin="20,10,0,0"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="PanelDataImport_MouseLeftButtonUp">
+                                <TextBlock Text="作業資料匯入"
+                                           Foreground="#FFF9AC"
+                                           FontSize="14"
+                                           FontWeight="Regular"
+                                           FontFamily="Noto Sans TC"
+                                           VerticalAlignment="Center"/>                                
+                            </StackPanel>
+                            <StackPanel x:Name="panelDataImportButtons">
+                                <Button x:Name="funcImportFileButton" Content="揀貨單資料匯入" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="funcPdfSplitReNameButton" Content="託運單PDF拆解" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click" Cursor="Hand"/>
+                                <Button x:Name="funcShippingCompareWithPdfButton" Content="託運單比對" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                            </StackPanel>
+                            
+
+                            <StackPanel x:Name="panelShippingAudit"
+                                        Orientation="Horizontal"
+                                        Margin="20,10,0,0"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="PanelShippingAudit_MouseLeftButtonUp">
+                                <TextBlock Text="出貨稽核管理" Foreground="#FFF9AC" FontSize="14" FontWeight="Regular" FontFamily="Noto Sans TC" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="panelShippingAuditButtons">
+                                <Button x:Name="funcShippingAuditAuthorization" Content="出貨稽核異常" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="funcShippingAuditQuery" Content="出貨稽核查詢" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="funcErpFeedBackQuery" Content="ERP 回饋檔查詢" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="panelInvoiceManagement"
+                                        Orientation="Horizontal"
+                                        Margin="20,10,0,0"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="PanelInvoiceManagement_MouseLeftButtonUp">
+                                <TextBlock Text="發票管理" Foreground="#FFF9AC" FontSize="14" FontWeight="Regular" FontFamily="Noto Sans TC" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="panelInvoiceManagementButtons">
+                                <Button x:Name="InvoiceRangeSettingsButton" Content="發票流水號設定" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="PosInvoiceQueryButton" Content="發票開立查詢" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="panelAllowance"
+                                        Orientation="Horizontal"
+                                        Margin="20,10,0,0"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="PanelAllowance_MouseLeftButtonUp">
+                                <TextBlock Text="折讓管理" Foreground="#FFF9AC" FontSize="14" FontWeight="Regular" FontFamily="Noto Sans TC" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="panelAllowanceButtons">
+                                <Button x:Name="funcAllowanceCreation" Content="折讓開立作業" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="funcAllowanceQuery" Content="折讓開立查詢" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="panelDailyReport"
+                                        Orientation="Horizontal"
+                                        Margin="20,10,0,0"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="PanelDailyReport_MouseLeftButtonUp">
+                                <TextBlock Text="報表管理" Foreground="#FFF9AC" FontSize="14" FontWeight="Regular" FontFamily="Noto Sans TC" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="panelDailyReportButtons">
+                                <Button x:Name="funcAccountingDailyReport1" Content="會計日報表一" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                                <Button x:Name="funcAccountingDailyReport2" Content="會計日報表二" Style="{StaticResource LeftMenuButtonStyle}"  Click="Button_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <Frame x:Name="mainFrame" NavigationUIVisibility="Hidden">
+                    </Frame>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

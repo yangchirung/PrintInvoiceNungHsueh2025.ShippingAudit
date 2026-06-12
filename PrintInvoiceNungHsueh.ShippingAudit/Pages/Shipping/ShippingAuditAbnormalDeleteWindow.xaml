@@ -1,0 +1,60 @@
+﻿<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.Shipping.ShippingAuditAbnormalDeleteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.Shipping"
+        mc:Ignorable="d"
+        Title="ShippingAuditAbnormalDeleteWindow" Height="210" Width="600"
+        WindowStartupLocation="CenterScreen" WindowStyle="None">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 第1行：刪單作業標題 -->
+        <Label Grid.Row="0" Content="刪單作業" 
+               HorizontalAlignment="Center" 
+               FontWeight="Bold" 
+               FontSize="16" 
+               Margin="0,20,0,10"/>
+
+        <!-- 第2行：發票號碼 -->
+        <Grid Grid.Row="1" Margin="0,5" HorizontalAlignment="Center" Width="400">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0" 
+               Content="異常原因：" 
+               Foreground="Black" 
+               FontSize="16"
+               VerticalAlignment="Center"
+               HorizontalAlignment="Right"/>
+
+            <ComboBox Grid.Column="1" 
+            x:Name="cmbErrorReason"
+            FontSize="14"
+            Height="30"
+            FontFamily="Noto Sans TC"
+            Margin="10,0,5,5"
+            DisplayMemberPath="ReasonDescription"
+            SelectedValuePath="ReasonCode"/>
+
+        </Grid>
+
+        <!-- 第3行：灰白色直線 -->
+        <Border Grid.Row="2" Height="1" Background="LightGray" Margin="50,15,50,15"/>
+
+        <!-- 第4行：按鈕 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button x:Name="btnBack" Content="返回" Width="100" Height="35" FontSize="16" FontWeight="Bold" Margin="10,0" Background="LightGray"/>
+            <Button x:Name="btnDelete" Content="刪除" Width="100" Height="35" FontSize="16" FontWeight="Bold" Margin="10,0" Background="#2E7D32" Foreground="White"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

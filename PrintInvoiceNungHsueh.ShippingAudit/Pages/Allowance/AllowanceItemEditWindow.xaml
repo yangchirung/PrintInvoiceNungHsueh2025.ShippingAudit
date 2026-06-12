@@ -1,0 +1,312 @@
+﻿<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.Allowance.AllowanceItemEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.Allowance"
+        mc:Ignorable="d"
+        Title="AllowanceEditWindow" Height="500" Width="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <ControlTemplate x:Key="RoundedButtonTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="5">
+                <ContentPresenter HorizontalAlignment="Center" 
+                                  VerticalAlignment="Center"
+                                  Margin="{TemplateBinding Padding}"/>
+            </Border>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 第1行：商品明細標題 -->
+        <Label Grid.Row="0" 
+               Content="商品明細" 
+               HorizontalAlignment="Center" 
+               FontWeight="Bold" 
+               FontSize="16" 
+               Margin="0,0,0,20"/>
+
+        <!-- 第2行：商品代號 -->
+        <Grid Grid.Row="1" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="商品代號：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <Label x:Name="lblItemID" 
+                   Grid.Column="1" 
+                   Width="200"
+                   Height="30"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Padding="5,0"
+                   VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <!-- 第3行：商品名稱 -->
+        <Grid Grid.Row="2" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="商品名稱：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <Label x:Name="lblItemName" 
+                   Grid.Column="1" 
+                   Width="200"
+                   Height="30"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Padding="5,0"
+                   VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <!-- 第4行：稅率別 -->
+        <Grid Grid.Row="3" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="稅率別：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <Label x:Name="lblTaxType" 
+                   Grid.Column="1" 
+                   Width="200"
+                   Height="30"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Padding="5,0"
+                   VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <!-- 第5行：數量 -->
+        <Grid Grid.Row="4" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="數量：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtQty" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="IntegerValidationTextBox"
+                     InputMethod.IsInputMethodEnabled="False">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第6行：單價 -->
+        <Grid Grid.Row="5" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="單價：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="lblUnitPrice" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberValidationTextBox"
+                     InputMethod.IsInputMethodEnabled="False">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第7行：折讓金額 -->
+        <Grid Grid.Row="6" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="折讓金額：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtAllowanceAmt" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberValidationTextBox"
+                     InputMethod.IsInputMethodEnabled="False">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第8行：發票金額 -->
+        <Grid Grid.Row="7" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="發票金額：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <Label x:Name="lblTotalAmt" 
+                   Grid.Column="1" 
+                   Width="200"
+                   Height="30"
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Padding="5,0"
+                   VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <!-- 第9行：折讓原因 -->
+        <Grid Grid.Row="8" Margin="0,0,0,15" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+        </Grid>
+
+        <!-- 第10行：分隔線 -->
+        <Border Grid.Row="9" 
+                Height="1" 
+                Width="350"
+                Background="#E0E0E0" 
+                HorizontalAlignment="Center"
+                Margin="0,0,0,10"/>
+
+        <!-- 第11行：按鈕 -->
+        <StackPanel Grid.Row="10" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0">
+            <Button x:Name="btnBack" 
+                    Content="返回" 
+                    Height="35" 
+                    Width="100" 
+                    FontSize="16"
+                    Margin="0,0,10,0"
+                    FontWeight="Bold"
+                    FontFamily="Noto Sans TC"
+                    Background="Gray"
+                    Foreground="White"
+                    Cursor="Hand"
+                    Template="{StaticResource RoundedButtonTemplate}"/>
+            <Button x:Name="btnUpdate" 
+                    Content="修改明細" 
+                    Height="35" 
+                    Width="100" 
+                    FontSize="16"
+                    FontWeight="Bold"
+                    FontFamily="Noto Sans TC"
+                    Background="#2E7D32"
+                    Foreground="White"
+                    Cursor="Hand"
+                    Template="{StaticResource RoundedButtonTemplate}"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

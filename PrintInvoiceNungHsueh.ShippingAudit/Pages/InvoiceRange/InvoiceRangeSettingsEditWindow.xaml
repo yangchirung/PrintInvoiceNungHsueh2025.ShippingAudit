@@ -1,0 +1,422 @@
+<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.Invoice.InvoiceRangeSettingsEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.Invoice"
+        mc:Ignorable="d"
+        Title="" Height="520" Width="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+        <ControlTemplate x:Key="RoundedButtonTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="5">
+                <ContentPresenter HorizontalAlignment="Center" 
+                                  VerticalAlignment="Center"
+                                  Margin="{TemplateBinding Padding}"/>
+            </Border>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 第1行：標題 -->
+        <Label x:Name="lblEditTitle" 
+               Grid.Row="0" 
+               HorizontalAlignment="Center"
+               FontWeight="Bold"
+               FontSize="16"
+               Margin="0,0,0,20"/>
+
+        <!-- 第2行：年度 -->
+        <Grid Grid.Row="1" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="年度：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <ComboBox x:Name="cmbYear" 
+                      Grid.Column="1" 
+                      Width="200"
+                      Height="30"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Stretch"
+                      FontSize="14"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="CmbYear_SelectionChanged"
+                      IsEnabled="{Binding IsEditMode, Converter={StaticResource InverseBooleanConverter}}">
+                <ComboBox.Style>
+                    <Style TargetType="ComboBox">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+        </Grid>
+
+        <!-- 第3行：發票年月 -->
+        <Grid Grid.Row="2" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="發票年月：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <ComboBox x:Name="cmbInvoiceMonth" 
+                      Grid.Column="1" 
+                      Width="200"
+                      Height="30"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Stretch"
+                      FontSize="14"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="CmbInvoiceMonth_SelectionChanged"
+                      IsEnabled="{Binding IsEditMode, Converter={StaticResource InverseBooleanConverter}}">
+                <ComboBox.Style>
+                    <Style TargetType="ComboBox">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+                <ComboBoxItem Content="1-2"/>
+                <ComboBoxItem Content="3-4"/>
+                <ComboBoxItem Content="5-6"/>
+                <ComboBoxItem Content="7-8"/>
+                <ComboBoxItem Content="9-10"/>
+                <ComboBoxItem Content="11-12"/>
+            </ComboBox>
+        </Grid>
+
+        <!-- 第4行：字軌 -->
+        <Grid Grid.Row="3" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="字軌：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <ComboBox x:Name="cmbTrack" 
+                      Grid.Column="1" 
+                      Width="200"
+                      Height="30"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Stretch"
+                      FontSize="14"
+                      VerticalContentAlignment="Center"
+                      DisplayMemberPath="Track"
+                      SelectedValuePath="Track"
+                      IsEnabled="{Binding IsEditMode, Converter={StaticResource InverseBooleanConverter}}">
+                <ComboBox.Style>
+                    <Style TargetType="ComboBox">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+        </Grid>
+
+        <!-- 第5行：發票起始號碼 -->
+        <Grid Grid.Row="4" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="發票起始號碼：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtInvoiceStart" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     MaxLength="8"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberOnly_PreviewTextInput"
+                     InputMethod.IsInputMethodEnabled="False"
+                     IsReadOnly="{Binding IsEditMode}">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第6行：發票結束號碼 -->
+        <Grid Grid.Row="5" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="發票結束號碼：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtInvoiceEnd" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     MaxLength="8"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberOnly_PreviewTextInput"
+                     InputMethod.IsInputMethodEnabled="False"
+                     IsReadOnly="{Binding IsEditMode}">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第7行：安全庫存量 -->
+        <Grid Grid.Row="6" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="安全庫存量：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtSafetyQty" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="30"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberOnly_PreviewTextInput"
+                     InputMethod.IsInputMethodEnabled="False">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第8行：啟用狀態 -->
+        <Grid Grid.Row="7" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="啟用狀態：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+            
+            <CheckBox x:Name="chkIsActive" 
+                      Grid.Column="1" 
+                      Content="啟用此發票範圍" 
+                      IsChecked="True" 
+                      VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- 第9行：備註 -->
+        <Grid Grid.Row="8" Margin="20,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Content="備註：" 
+                   Foreground="Black" 
+                   FontSize="16"
+                   VerticalAlignment="Top"
+                   HorizontalAlignment="Right"/>
+            
+            <TextBox x:Name="txtMemo" 
+                     Grid.Column="1" 
+                     Width="200"
+                     Height="60"
+                     HorizontalAlignment="Stretch"
+                     FontSize="14"
+                     Padding="5,0"
+                     VerticalContentAlignment="Center"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     VerticalAlignment="Top">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Top"/>
+                        </Border>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </Grid>
+
+        <!-- 第10行：分隔線 -->
+        <Border Grid.Row="9" 
+                Height="1" 
+                Width="400"
+                Background="#E0E0E0" 
+                HorizontalAlignment="Center"
+                Margin="0,0,0,10"/>
+
+        <!-- 第11行：按鈕 -->
+        <Grid Grid.Row="10" Margin="25,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <StackPanel Grid.Column="1" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Left">
+                <Button Content="返回" 
+                        Height="35" 
+                        Width="100" 
+                        FontSize="16"
+                        Margin="0,0,10,0"
+                        FontWeight="Bold"
+                        FontFamily="Noto Sans TC"
+                        Background="Gray"
+                        Foreground="White"
+                        Cursor="Hand"
+                        Template="{StaticResource RoundedButtonTemplate}"
+                        Click="BtnReturn_Click"/>
+                <Button x:Name="btnSave"
+                        Content="儲存" 
+                        Height="35" 
+                        Width="100" 
+                        FontSize="16"
+                        FontWeight="Bold"
+                        FontFamily="Noto Sans TC"
+                        Background="#2E7D32"
+                        Foreground="White"
+                        Cursor="Hand"
+                        Template="{StaticResource RoundedButtonTemplate}"
+                        Click="BtnSave_Click"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+
+</Window> 

@@ -1,0 +1,115 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <BaseOutputPath>D:\0_金財通文件\1_專案開發\2_20250312_農學社物流-單機版配號程式\需求確認\PrintInvoiceNungHsueh.ShippingAudit\bin</BaseOutputPath>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="x64\**" />
+    <EmbeddedResource Remove="x64\**" />
+    <None Remove="x64\**" />
+    <Page Remove="x64\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Pages\SystemManagement\LoadingTestPage.xaml.cs" />
+    <Compile Remove="Pages\SystemManagement\UserAccountDetailPage.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="pdfium.dll" />
+    <None Remove="Utils\Images\add_to_queue.jpg" />
+    <None Remove="Utils\Images\delete.png" />
+    <None Remove="Utils\Images\delete_gray.png" />
+    <None Remove="Utils\Images\image.png" />
+    <None Remove="Utils\Images\minus.png" />
+    <None Remove="Utils\Images\printer.png" />
+    <None Remove="Utils\Images\printer1.png" />
+    <None Remove="Utils\Images\Qc.jpg" />
+    <None Remove="Utils\Images\Qc.png" />
+    <None Remove="Utils\Images\Setting_line_light.jpg" />
+    <None Remove="Utils\Images\edit.png" />
+    <None Remove="Utils\Images\Subtract.png" />
+    <None Remove="Utils\Images\uploader.png" />
+    <None Remove="Utils\Images\uploader_gray.png" />
+    <None Remove="Utils\Images\viewer.png" />
+    <None Remove="Setting_line_light.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Pages\SystemManagement\LoadingTestPage.xaml" />
+    <Page Remove="Pages\SystemManagement\UserAccountDetailPage.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Utils\Images\add_to_queue.jpg" />
+    <Resource Include="Utils\Images\delete.png" />
+    <Resource Include="Utils\Images\delete_gray.png" />
+    <Resource Include="Utils\Images\image.png" />
+    <Resource Include="Utils\Images\minus.png" />
+    <Resource Include="Utils\Images\printer.png" />
+    <Resource Include="Utils\Images\printer1.png" />
+    <Resource Include="Utils\Images\Qc.png">
+      <CopyToOutputDirectory></CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Utils\Images\Setting_line_light.jpg">
+      <CopyToOutputDirectory></CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Utils\Images\Subtract.png" />
+    <Resource Include="Utils\Images\ud.jpg" />
+    <Resource Include="Utils\Images\uploader.png" />
+    <Resource Include="Utils\Images\uploader_gray.png" />
+    <Content Include="pdfium.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Utils\Images\edit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Utils\Images\viewer.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2848.35" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrintInvoice.Core\PrintInvoice.Core.csproj" />
+    <ProjectReference Include="..\PrintInvoice.BusinessComponent\PrintInvoice.BusinessComponent.csproj" />
+    <ProjectReference Include="..\PrintInvoice.Batch\PrintInvoice.Batch.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Pages\ImportFile\ImportFilePageTmp.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ocr.py">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Utils\mp3\alarm1.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Utils\mp3\alarm2.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Pages\ImportFile\ImportFilePageTmp.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+</Project>

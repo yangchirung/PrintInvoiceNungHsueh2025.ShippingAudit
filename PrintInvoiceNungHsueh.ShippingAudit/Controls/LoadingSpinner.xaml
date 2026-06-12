@@ -1,0 +1,70 @@
+<UserControl x:Class="PrintInvoiceNungHsueh.ShippingAudit.Controls.LoadingSpinner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="400"
+             Visibility="Collapsed">
+    <UserControl.Resources>
+        <Storyboard x:Key="SpinnerAnimation" RepeatBehavior="Forever">
+            <DoubleAnimation 
+                Storyboard.TargetName="SpinnerTransform"
+                Storyboard.TargetProperty="Angle"
+                From="0" To="360" Duration="0:0:1"/>
+        </Storyboard>
+    </UserControl.Resources>
+    
+    <Grid x:Name="LoadingOverlay" 
+          Background="#80000000"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch">
+        <Border Background="White" 
+                CornerRadius="10" 
+                Padding="20"
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Center"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                MinWidth="200"
+                MinHeight="150">
+            <StackPanel Orientation="Vertical" 
+                        HorizontalAlignment="Center">
+                <Canvas Width="60" Height="60" 
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,10">
+                    <Ellipse Width="60" Height="60" 
+                             Stroke="#E0E0E0" 
+                             StrokeThickness="4" 
+                             Fill="Transparent"/>
+                    <Ellipse Width="60" Height="60" 
+                             Stroke="#005A9E" 
+                             StrokeThickness="4" 
+                             Fill="Transparent"
+                             StrokeStartLineCap="Round"
+                             StrokeEndLineCap="Round">
+                        <Ellipse.RenderTransform>
+                            <RotateTransform x:Name="SpinnerTransform" 
+                                            CenterX="30" 
+                                            CenterY="30"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.StrokeDashArray>
+                            <DoubleCollection>0.3,0.7</DoubleCollection>
+                        </Ellipse.StrokeDashArray>
+                    </Ellipse>
+                </Canvas>
+                <TextBlock x:Name="LoadingText" 
+                           Text="處理中..." 
+                           FontSize="16" 
+                           FontFamily="Noto Sans TC"
+                           Foreground="#333333"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
+

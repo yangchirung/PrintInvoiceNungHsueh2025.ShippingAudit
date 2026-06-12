@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.Systems.AdminLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.Systems"
+        mc:Ignorable="d"
+        Title="管理員登入" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="#7BA9BC"
+        ResizeMode="NoResize"
+        WindowStyle="None">
+    
+    <Grid>
+        <!-- 關閉按鈕 -->
+        <Button Content="✕" 
+                FontSize="16" 
+                FontWeight="Bold"
+                Foreground="White"
+                Background="Transparent"
+                BorderThickness="0"
+                Width="30" 
+                Height="30"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,10,10,0"
+                Click="CloseButton_Click"
+                Cursor="Hand">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="15">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#FF4444"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0">
+            <!-- 第1行資料列 -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,0,0,30">
+                <Label Content="聯合發行" FontSize="40" FontWeight="Bold"  FontFamily="Noto Sans TC" Foreground="White" HorizontalAlignment="Left"/>
+                <Label Content="管理員登入" FontSize="18" Foreground="White"  FontFamily="Noto Sans TC" HorizontalAlignment="Left"/>
+            </StackPanel>
+            
+            <!-- 第2行資料列 -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,0,0,35">
+                <Label Content="管理員帳號" FontSize="16" Foreground="White"  FontFamily="Noto Sans TC" HorizontalAlignment="Left"/>
+                <TextBox Name="txtAdminAccount" FontSize="16" Width="200" Height="35" Margin="0,0,0,5" VerticalContentAlignment="Center">
+                    <TextBox.Template>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="5">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
+                            </Border>
+                        </ControlTemplate>
+                    </TextBox.Template>
+                </TextBox>
+                <Label Content="管理員密碼" FontSize="16" Foreground="White"  FontFamily="Noto Sans TC" HorizontalAlignment="Left"/>
+                <PasswordBox Name="txtAdminPassword" FontSize="16" Width="200" Height="35" Margin="0,0,0,0" VerticalContentAlignment="Center">
+                    <PasswordBox.Template>
+                        <ControlTemplate TargetType="PasswordBox">
+                            <Border Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="5">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
+                            </Border>
+                        </ControlTemplate>
+                    </PasswordBox.Template>
+                </PasswordBox>
+            </StackPanel>
+            
+            <!-- 第3行資料列 -->
+            <Button Content="登 入" Background="#2E7D32" Foreground="White" FontWeight="Bold" Cursor="Hand"
+                    FontFamily="Noto Sans TC" FontSize="16" Width="200" Height="35" HorizontalAlignment="Center"
+                    Click="btnAdminLogin_Click"/>
+        </StackPanel>
+    </Grid>
+    
+</Window>

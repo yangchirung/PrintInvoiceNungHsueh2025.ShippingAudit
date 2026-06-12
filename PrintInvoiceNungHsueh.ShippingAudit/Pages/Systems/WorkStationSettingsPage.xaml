@@ -1,0 +1,461 @@
+<Page x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.SystemManagement.WorkStationSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.SystemManagement"
+      xmlns:controls="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Controls"
+      mc:Ignorable="d" 
+      d:DesignHeight="650" d:DesignWidth="800"
+      Title="工作站設定">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 使用公用頁面標題控制項 -->
+        <controls:PageHeaderControl Grid.Row="0" 
+                                   FunctionName="工作站設定"
+                                   CloseButtonClick="PageHeaderControl_CloseButtonClick"/>
+        
+        <!-- 主要內容區域 -->
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto" 
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="20">
+            <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- 第1行：儲存按鈕 -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <Button Grid.Column="1" 
+                        Content="儲存" 
+                        Background="#2E7D32"
+                        Foreground="White"
+                        Padding="15,8"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Height="35" 
+                        Width="100" 
+                        Cursor="Hand"
+                        Click="SaveButton_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="5"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" 
+                                                VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+            
+            <!-- 第2行：白線 -->
+            <Border Grid.Row="1" 
+                    Height="1" 
+                    Background="#E0E0E0" 
+                    Margin="0,10,0,10"/>
+            
+            <!-- 第3行：賣方公司資料標題區塊 -->
+            <Border Grid.Row="2" 
+                    Background="#E3F2FD" 
+                    Padding="15,10" 
+                    Margin="0,0,0,15">
+                <TextBlock Text="公司資料" 
+                           Foreground="#1565C0" 
+                           FontSize="16" 
+                           FontWeight="Bold"/>
+            </Border>
+            
+            <!-- 第4行：賣方統編 -->
+            <Grid Grid.Row="3" Margin="20,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label Grid.Column="0" 
+                       Content="公司統編：" 
+                       Foreground="Black" 
+                       FontSize="16"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Right"/>
+
+                <Label Grid.Column="1" 
+                       Name="lblSellerBan"
+                       Foreground="#005A9E" 
+                       FontSize="16"
+                       FontWeight="Bold"
+                       FontFamily="Noto Sans TC"
+                       VerticalAlignment="Center"
+                       Margin="0"/>
+            </Grid>
+            
+            <!-- 第5行：賣方公司名稱 -->
+            <Grid Grid.Row="4" Margin="20,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label Grid.Column="0" 
+                       Content="公司名稱：" 
+                       Foreground="Black" 
+                       FontSize="16"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Right"/>
+
+                <Label Grid.Column="1" 
+                       Name="lblSellerName"
+                       Foreground="#005A9E" 
+                       FontSize="16"
+                       FontWeight="Bold"
+                       FontFamily="Noto Sans TC"
+                       VerticalAlignment="Center"
+                       Margin="0"/>
+            </Grid>
+            
+            <!-- 第6行：其他內容區域 -->
+            <Grid Grid.Row="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 工作站設定標題區塊 -->
+                <Border Grid.Row="0" 
+                        Background="#E3F2FD" 
+                        Padding="15,10" 
+                        Margin="0,0,0,15">
+                    <TextBlock Text="工作站設定" 
+                               Foreground="#1565C0" 
+                               FontSize="16" 
+                               FontWeight="Bold"/>
+                </Border>
+                
+                <!-- 機台選擇 -->
+                <Grid Grid.Row="1" Margin="20,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Label Grid.Column="0" 
+                           Content="機台：" 
+                           Foreground="Black" 
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+                    
+                    <ComboBox Grid.Column="1" 
+                              Name="cmbMachineNo"
+                              Width="200"
+                              Height="30"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Stretch"
+                              FontSize="14"
+                              VerticalContentAlignment="Center"
+                              Margin="0,0,10,0">
+                        <ComboBox.Style>
+                            <Style TargetType="ComboBox">
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                            </Style>
+                        </ComboBox.Style>
+                    </ComboBox>
+                    
+                    <Label Grid.Column="2" 
+                           Name="lblMachineNoStatus"
+                           Foreground="Red" 
+                           FontSize="16"
+                           VerticalAlignment="Center"/>
+                </Grid>
+                
+                <!-- 其他工作站設定內容 -->
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- 印表機設定標題區塊 -->
+                    <Border Grid.Row="0" 
+                            Background="#E3F2FD" 
+                            Padding="15,10" 
+                            Margin="0,0,0,15">
+                        <TextBlock Text="印表機設定" 
+                                   Foreground="#1565C0" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"/>
+                    </Border>
+                    
+                    <!-- 電子發票印表機 -->
+                    <Grid Grid.Row="1" Margin="20,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Grid.Column="0" 
+                               Content="電子發票印表機：" 
+                               Foreground="Black" 
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"/>
+                        
+                        <ComboBox Grid.Column="1" 
+                                  Name="cmbInvoicePrinter"
+                                  Width="300"
+                                  Height="30"
+                                  VerticalAlignment="Center"
+                                  HorizontalAlignment="Stretch"
+                                  FontSize="14"
+                                  VerticalContentAlignment="Center"
+                                  Margin="0,0,10,0">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+                        
+                        <Label Grid.Column="2" 
+                               Name="lblInvoicePrinterStatus"
+                               Foreground="Red" 
+                               FontSize="16"
+                               VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 店到店託運單印表機 -->
+                    <Grid Grid.Row="2" Margin="20,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Grid.Column="0" 
+                               Content="店到店託運單印表機：" 
+                               Foreground="Black" 
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"/>
+                        
+                        <ComboBox Grid.Column="1" 
+                                  Name="cmbShopeeToStoreLabelPrinter"
+                                  Width="300"
+                                  Height="30"
+                                  VerticalAlignment="Center"
+                                  HorizontalAlignment="Stretch"
+                                  FontSize="14"
+                                  VerticalContentAlignment="Center"
+                                  Margin="0,0,10,0">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+                        
+                        <Label Grid.Column="2" 
+                               Name="lblShopeeToStoreLabelPrinterStatus"
+                               Foreground="Red" 
+                               FontSize="16"
+                               VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 店到家宅配託運單印表機 -->
+                    <Grid Grid.Row="3" Margin="20,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0" 
+                                   Content="店到家宅配託運單印表機：" 
+                                   Foreground="Black" 
+                                   FontSize="16"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"/>
+
+                            <ComboBox Grid.Column="1" 
+                                      Name="cmbShopeeToHomeLabelPrinter"
+                                      Width="300"
+                                      Height="30"
+                                      VerticalAlignment="Center"
+                                      HorizontalAlignment="Stretch"
+                                      FontSize="14"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,10,0">
+                                <ComboBox.Style>
+                                    <Style TargetType="ComboBox">
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                    </Style>
+                                </ComboBox.Style>
+                            </ComboBox>
+
+                            <Label Grid.Column="2" 
+                                   Name="lblShopeeToHomeLabelPrinterStatus"
+                                   Foreground="Red" 
+                                   FontSize="16"
+                                   VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- 統一託運單印表機 -->
+                    <Grid Grid.Row="4" Margin="20,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" 
+                           Content="統一託運單印表機：" 
+                           Foreground="Black" 
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+
+                                        <ComboBox Grid.Column="1" 
+                              Name="cmbSevenLabelPrinter"
+                              Width="300"
+                              Height="30"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Stretch"
+                              FontSize="14"
+                              VerticalContentAlignment="Center"
+                              Margin="0,0,10,0">
+                                            <ComboBox.Style>
+                                                <Style TargetType="ComboBox">
+                                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                                </Style>
+                                            </ComboBox.Style>
+                                        </ComboBox>
+
+                                        <Label Grid.Column="2" 
+                           Name="lblSevenLabelPrinterStatus"
+                           Foreground="Red" 
+                           FontSize="16"
+                           VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 全家託運單印表機 -->
+                    <Grid Grid.Row="5" Margin="20,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" 
+                           Content="全家託運單印表機：" 
+                           Foreground="Black" 
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+
+                        <ComboBox Grid.Column="1" 
+                              Name="cmbFamilyMartLabelPrinter"
+                              Width="300"
+                              Height="30"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Stretch"
+                              FontSize="14"
+                              VerticalContentAlignment="Center"
+                              Margin="0,0,10,0">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+
+                        <Label Grid.Column="2" 
+                           Name="lblFamilyMartLabelPrinterStatus"
+                           Foreground="Red" 
+                           FontSize="16"
+                           VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 萊爾富託運單印表機 -->
+                    <Grid Grid.Row="6" Margin="20,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" 
+                           Content="萊爾富託運單印表機：" 
+                           Foreground="Black" 
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+
+                        <ComboBox Grid.Column="1" 
+                              Name="cmbHiLifeLabelPrinter"
+                              Width="300"
+                              Height="30"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Stretch"
+                              FontSize="14"
+                              VerticalContentAlignment="Center"
+                              Margin="0,0,10,0">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                </Style>
+                            </ComboBox.Style>
+                        </ComboBox>
+
+                        <Label Grid.Column="2" 
+                           Name="lblHiLifeLabelPrinterStatus"
+                           Foreground="Red" 
+                           FontSize="16"
+                           VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 其他印表機設定內容 -->
+                    <Grid Grid.Row="7">
+                        <!-- 這裡放置其他印表機設定內容 -->
+                    </Grid>
+                </Grid>
+            </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page> 

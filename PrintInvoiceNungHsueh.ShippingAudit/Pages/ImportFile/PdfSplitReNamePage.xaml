@@ -1,0 +1,821 @@
+﻿<Page x:Class="PrintInvoiceNungHsueh.ShippingAudit.Pages.ImportFile.PdfSplitReNamePage"
+      xmlns:local="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Pages.ImportFile"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:controls="clr-namespace:PrintInvoiceNungHsueh.ShippingAudit.Controls"
+      xmlns:system="clr-namespace:System.Windows;assembly=PresentationFramework"
+      xmlns:windows="clr-namespace:System.Windows;assembly=PresentationFramework"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="1000"
+      Title="託運單拆解">
+
+
+    <Page.Resources>
+        <ControlTemplate x:Key="RoundedButtonTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="5">
+                <ContentPresenter HorizontalAlignment="Center" 
+                                  VerticalAlignment="Center"
+                                  Margin="{TemplateBinding Padding}"/>
+            </Border>
+        </ControlTemplate>
+        
+        <!-- 失敗筆數轉換器 -->
+        <local:FailureCountToColorConverter x:Key="FailureCountToColorConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 使用公用頁面標題控制項 -->
+        <controls:PageHeaderControl Grid.Row="0" 
+                           x:Name="pageHeader"
+                           FunctionName="託運單拆解與查詢作業"
+                           CloseButtonClick="PageHeaderControl_CloseButtonClick"/>
+
+        <!-- 主要內容區域 -->
+        <Grid Grid.Row="1" Margin="20,20,20,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左邊區塊：搜尋條件和查詢結果 -->
+            <Border Grid.Column="0" 
+                    Background="White" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1" 
+                    CornerRadius="5" 
+                    Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 標題區塊 -->
+                    <Border Grid.Row="0" 
+                           Background="#E3F2FD" 
+                           Padding="15,10" 
+                           CornerRadius="5,5,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="搜尋條件" 
+                                       FontSize="16" 
+                                       FontWeight="Bold"
+                                       FontFamily="Noto Sans TC"
+                                       Foreground="#005A9E"
+                                       VerticalAlignment="Center"/>
+                            <Button Grid.Column="1"
+                                    x:Name="btnToggleSearch"
+                                    Content=" - 收合"
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    Foreground="#005A9E"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="10,0"
+                                    Cursor="Hand"
+                                    Click="ToggleSearchArea_Click"
+                                    VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- 搜尋條件區域 -->
+                    <Border Grid.Row="1" Padding="20" x:Name="searchContentBorder">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 第1行：搜尋欄位 -->
+                            <Grid Grid.Row="0" Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 託運單拆解日期 -->
+                                <Grid Grid.Column="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBlock Grid.Column="0" 
+                                               Text="託運單拆解日期：" 
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               FontSize="14"
+                                               FontFamily="Noto Sans TC"
+                                               Foreground="#333333"/>
+                                    
+                                    <DatePicker Grid.Column="1" 
+                                                x:Name="dpSplitDate"
+                                                FontSize="14"
+                                                FontFamily="Noto Sans TC"
+                                                Height="30"
+                                                BorderBrush="#CCCCCC"
+                                                BorderThickness="1"/>
+                                </Grid>
+
+                                <!-- 通路 -->
+                                <Grid Grid.Column="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBlock Grid.Column="0" 
+                                               Text="通路：" 
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               FontSize="14"
+                                               FontFamily="Noto Sans TC"
+                                               Foreground="#333333"/>
+                                    
+                                    <ComboBox Grid.Column="1" 
+                                              x:Name="cbTransportChannel"
+                                              FontSize="14"
+                                              FontFamily="Noto Sans TC"
+                                              Height="30"
+                                              BorderBrush="#CCCCCC"
+                                              BorderThickness="1"
+                                              DisplayMemberPath="Value"
+                                              SelectedValuePath="Key"/>
+                                </Grid>
+
+                            </Grid>
+
+                            <!-- 第1.5行：訂單號碼搜尋欄位 -->
+                            <Grid Grid.Row="1" Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 訂單號碼 -->
+                                <Grid Grid.Column="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBlock Grid.Column="0" 
+                                               Text="訂單號碼：" 
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               FontSize="14"
+                                               FontFamily="Noto Sans TC"
+                                               Foreground="#333333"/>
+                                    
+                                    <TextBox Grid.Column="1" 
+                                             x:Name="txtCs_Ref"
+                                             FontSize="14"
+                                             FontFamily="Noto Sans TC"
+                                             Height="30"
+                                             VerticalContentAlignment="Center"
+                                             BorderBrush="#CCCCCC"
+                                             BorderThickness="1"
+                                             Padding="5,0"/>
+                                </Grid>
+
+                                <!-- 空白區域保持對稱 -->
+                                <Grid Grid.Column="2">
+                                </Grid>
+
+                            </Grid>
+
+                            <!-- 第2行：橫向直線 -->
+                            <Border Grid.Row="2" 
+                                    Height="1" 
+                                    Background="#E0E0E0" 
+                                    Margin="0,0,0,15"/>
+
+                            <!-- 第3行：搜尋按鈕 -->
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button Grid.Column="1"
+                                        x:Name="btnSearch"
+                                        Content="查詢" 
+                                        Background="#2E7D32"
+                                        Foreground="White"
+                                        Padding="15,8"
+                                        FontSize="16"
+                                        FontWeight="Bold"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Height="35"
+                                        Width="100"
+                                        Margin="0,0,10,0"
+                                        Click="SearchButton_Click">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="5"
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+
+                                <Button Grid.Column="2"
+                                        x:Name="btnClearSearch"
+                                        Content="清除條件" 
+                                        Background="#808080"
+                                        Foreground="White"
+                                        Padding="15,8"
+                                        FontSize="16"
+                                        FontWeight="Bold"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Height="35"
+                                        Width="100"
+                                        Margin="10,0,0,0"
+                                        Click="ClearSearchButton_Click">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="5"
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- 查詢結果區域 -->
+                    <Border Grid.Row="2" 
+                            Background="White" 
+                            BorderBrush="#E0E0E0" 
+                            BorderThickness="0,1,0,0" 
+                            Padding="0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 統計資訊顯示 -->
+                            <StackPanel Grid.Row="0" 
+                                        Orientation="Horizontal" 
+                                        Margin="10,10,10,5">
+                                <TextBlock x:Name="txtTotalCount" 
+                                           Text="總筆數: 0"  
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           FontFamily="Noto Sans TC"
+                                           Foreground="#2E7D32"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,20,0"/>
+                                <TextBlock x:Name="txtSuccessCount" 
+                                           Text="成功筆數: 0"  
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           FontFamily="Noto Sans TC"
+                                           Foreground="#2E7D32"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,20,0"/>
+                                <TextBlock x:Name="txtFailureCount" 
+                                           Text="失敗筆數: 0"  
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           FontFamily="Noto Sans TC"
+                                           Foreground="#D32F2F"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- DataGrid -->
+                            <DataGrid Grid.Row="1"
+                                      x:Name="dgSplitPdfStatistics"
+                                      AutoGenerateColumns="False" 
+                                      IsReadOnly="True" 
+                                      Margin="0,0,0,0"
+                                      Background="White"
+                                      BorderBrush="#E0E0E0"
+                                      BorderThickness="1,1,1,1"
+                                      GridLinesVisibility="None"
+                                      HeadersVisibility="Column"
+                                      CanUserResizeRows="False"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      SelectionMode="Single"
+                                      SelectionUnit="Cell"
+                                      AlternationCount="2"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                      LoadingRow="DgSplitPdfStatistics_LoadingRow">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="MinHeight" Value="30"/>
+                                        <Setter Property="Background" Value="White"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#D5EDFF"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsSelected" Value="True"/>
+                                                    <Condition Property="AlternationIndex" Value="1"/>
+                                                </MultiTrigger.Conditions>
+                                                <Setter Property="Background" Value="#D5EDFF"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiTrigger>
+                                            <Trigger Property="AlternationIndex" Value="1">
+                                                <Setter Property="Background" Value="#E8E8E8"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Resources>
+                                    <ContextMenu x:Key="CellContextMenu">
+                                        <MenuItem Header="複製" Click="CopyCellContent_Click"/>
+                                    </ContextMenu>
+                                    <Style x:Key="SelectableCellTextBox" TargetType="TextBox">
+                                        <Setter Property="IsReadOnly" Value="True"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Padding" Value="5,4"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                                <Setter Property="Background" Value="#D5EDFF"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#005A9E"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="FontFamily" Value="Noto Sans TC"/>
+                                        <Setter Property="Padding" Value="10,8"/>
+                                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="DataGridColumnHeader">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="5,5,0,0">
+                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                        VerticalAlignment="Center"
+                                                                        Margin="{TemplateBinding Padding}"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="ContextMenu" Value="{StaticResource CellContextMenu}"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="DataGridCell">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                                        <ContentPresenter HorizontalAlignment="Left" 
+                                                                        VerticalAlignment="Center"
+                                                                        Margin="10,8"
+                                                                        TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                                <Setter Property="Background" Value="#D5EDFF"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                    <Style x:Key="CenterAlignedCell" TargetType="DataGridCell">
+                                        <Setter Property="Padding" Value="10,8"/>
+                                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="DataGridCell">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                        VerticalAlignment="Center"
+                                                                        Margin="{TemplateBinding Padding}"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True">
+                                                <Setter Property="Background" Value="#D5EDFF"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="序號" Width="60">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=Header}"
+                                                         Style="{StaticResource SelectableCellTextBox}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="拆解日期" Width="160">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding SplitDate, StringFormat='yyyy/MM/dd'}"
+                                                         Style="{StaticResource SelectableCellTextBox}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="通路" Width="160">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding TranspotChannel}"
+                                                         Style="{StaticResource SelectableCellTextBox}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="總筆數" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding TotalCount}"
+                                                         Style="{StaticResource SelectableCellTextBox}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="成功筆數" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding SuccessCount}"
+                                                         Style="{StaticResource SelectableCellTextBox}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="失敗筆數" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding FailureCount}"
+                                                         HorizontalContentAlignment="Center"
+                                                         VerticalContentAlignment="Center">
+                                                    <TextBox.Style>
+                                                        <Style TargetType="TextBox" BasedOn="{StaticResource SelectableCellTextBox}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding FailureCount, Converter={StaticResource FailureCountToColorConverter}}" Value="True">
+                                                                    <Setter Property="Foreground" Value="Red"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBox.Style>
+                                                </TextBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="動作" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Width="25" 
+                                                        Height="25" 
+                                                        Margin="2,0"
+                                                        Background="#045EA1"
+                                                        Foreground="White"
+                                                        FontSize="10"
+                                                        BorderThickness="0"
+                                                        Cursor="Hand"
+                                                        Click="btnView_Click"
+                                                        ToolTip="檢視詳細">
+                                                    <Button.Content>
+                                                        <Image Source="/Utils/Images/viewer.png" 
+                                                               Width="16" 
+                                                               Height="16" 
+                                                               Stretch="Uniform"/>
+                                                    </Button.Content>
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}"
+                                                                    CornerRadius="3"
+                                                                    Padding="5,2">
+                                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                                VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellStyle>
+                                            <Style TargetType="DataGridCell" BasedOn="{StaticResource CenterAlignedCell}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.CellStyle>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 右邊區塊：檔案選擇 -->
+            <Border Grid.Column="2" 
+                    Background="White" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1" 
+                    CornerRadius="5" 
+                    Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 標題區塊 -->
+                    <Border Grid.Row="0" 
+                           Background="#E3F2FD" 
+                           Padding="15,10" 
+                           CornerRadius="5,5,0,0">
+                        <TextBlock Text="檔案選擇" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   FontFamily="Noto Sans TC"
+                                   Foreground="#005A9E"/>
+                    </Border>
+
+                    <!-- 檔案選擇區域 -->
+                    <Border Grid.Row="1" Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 第1行：檔案路徑標籤和選擇檔案按鈕 -->
+                            <Grid Grid.Row="0" Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Label Grid.Column="0" 
+                                       Content="檔案路徑：" 
+                                       Foreground="Black" 
+                                       FontSize="14"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Left"
+                                       Margin="0,0,10,0"/>
+
+                                <Button Grid.Column="2"
+                                        Content="選擇檔案" 
+                                        Background="#005A9E"
+                                        Foreground="White"
+                                        Padding="15,8"
+                                        FontSize="16"
+                                        FontWeight="Bold"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Height="35"
+                                        Width="100"
+                                        Click="SelectFileButton_Click">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="5"
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+
+                            <!-- 第2行：檔案列表 -->
+                            <Grid Grid.Row="1" Margin="0,0,0,15">
+                                <!-- 拖拽區域和檔案列表 -->
+                                <Border
+                                        VerticalAlignment="Top"
+                                        Background="#F5F5F5"
+                                        BorderBrush="#E0E0E0"
+                                        BorderThickness="1"
+                                        CornerRadius="5"
+                                        AllowDrop="True"
+                                        DragEnter="txtFilePath_DragEnter"
+                                        DragOver="txtFilePath_DragOver"
+                                        DragLeave="txtFilePath_DragLeave"
+                                        Drop="txtFilePath_Drop" Height="400">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- 提示文字 -->
+                                        <TextBlock
+                                                   Name="txtFilePath"
+                                                   FontSize="14"
+                                                   Padding="5,5,5,2"
+                                                   Text="請選擇PDF檔案或直接拖曳檔案到此處&#x0a;檔案名稱必須包含：711、全家、萊爾富、店到店、店到家宅配"
+                                                   Foreground="#666666"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center" Height="62"/>
+
+                                        <!-- 檔案列表 -->
+                                        <ListBox Grid.Row="1"
+                                                 Name="lstFiles"
+                                                 Margin="5,0,5,5"
+                                                 FontSize="14"
+                                                 Background="Transparent"
+                                                 BorderThickness="0"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                 MaxHeight="600"
+                                                 VerticalAlignment="Top">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="{Binding}"
+                                                                   FontSize="14"
+                                                                   Foreground="#333333"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   VerticalAlignment="Center"/>
+
+                                                        <Button Grid.Column="1"
+                                                                Content="×"
+                                                                Width="20"
+                                                                Height="20"
+                                                                FontSize="12"
+                                                                FontWeight="Bold"
+                                                                Background="#FF6B6B"
+                                                                Foreground="White"
+                                                                BorderThickness="0"
+                                                                Margin="5,0,0,0"
+                                                                Click="RemoveFileButton_Click"
+                                                                Tag="{Binding}">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="{TemplateBinding Background}"
+                                                                            CornerRadius="10">
+                                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                                        VerticalAlignment="Center"/>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <!-- 第3行：操作按鈕 -->
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button Grid.Column="1"
+                                        x:Name="btnSplit" 
+                                        Content="開始拆解" 
+                                        Width="100" 
+                                        Height="35"
+                                        Margin="0,0,10,0"
+                                        Background="#2E7D32"
+                                        Foreground="White"
+                                        FontWeight="Bold"
+                                        FontSize="16"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Template="{StaticResource RoundedButtonTemplate}"
+                                        Click="SplitButton_Click"/>
+
+                                <Button Grid.Column="2"
+                                        x:Name="btnClear" 
+                                        Content="清除" 
+                                        Width="80" 
+                                        Height="35"
+                                        Background="#808080"
+                                        Foreground="White"
+                                        FontWeight="Bold"
+                                        FontSize="16"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Template="{StaticResource RoundedButtonTemplate}"
+                                        Click="ClearButton_Click"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Page>
